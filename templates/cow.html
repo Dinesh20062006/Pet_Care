@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h2 style="text-align: center; margin-bottom: 2rem; text-transform: capitalize;">Meet the Breeds</h2>
+    
+    <div class="grid">
+        {% for animal in animals %}
+        <div class="card">
+            <img src="{{ animal.image }}" alt="{{ animal.breed }}">
+            <div class="card-content">
+                <h3>{{ animal.breed }}</h3>
+                <p>{{ animal.description }}</p>
+                <br>
+                <div style="font-size: 0.9rem; background: #f9f9f9; padding: 10px; border-radius: 8px;">
+                    <p><strong>Age:</strong> {{ animal.age }} years</p>
+                    <p><strong>Activity:</strong> {{ animal.activity }}</p>
+                    <p><strong>Food:</strong> {{ animal.food }}</p>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <p style="text-align: center;">No data available for this category.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

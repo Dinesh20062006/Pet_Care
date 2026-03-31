@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h2 style="text-align: center; margin-bottom: 2rem;">Health Risk Predictor</h2>
+    
+    <div class="predict-page-container">
+        <!-- Input Form -->
+        <form method="POST" action="/predict">
+            <div class="form-group">
+                <label>Animal Type</label>
+                <select name="animal" required>
+                    <option value="" disabled selected>Select Animal</option>
+                    <option value="dogs">Dog</option>
+                    <option value="cats">Cat</option>
+                    <option value="squirrel">Squirrel</option>
+                    <option value="rabbit">Rabbit</option>
+                    <option value="cow">Cow</option>
+                    <option value="parrot">Parrot</option>
+                    <option value="goat">Goat</option>
+                    <option value="hen">Hen</option>
+                    <option value="pigeon">Pigeon</option>
+                    <option value="fish">Fish</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Breed</label>
+                <input type="text" name="breed" placeholder="e.g., Labrador" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Age (years)</label>
+                <input type="number" name="age" min="0" max="100" placeholder="e.g., 5" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Activity Level</label>
+                <select name="activity" required>
+                    <option value="Low">Low</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Food Type</label>
+                <select name="food" required>
+                    <option value="Dry Kibble">Dry Kibble</option>
+                    <option value="Wet Food">Wet Food</option>
+                    <option value="Seeds">Seeds</option>
+                    <option value="Hay">Hay</option>
+                    <option value="Grass">Grass</option>
+                    <option value="Insects">Insects</option>
+                    <option value="Pellets">Pellets</option>
+                    <option value="Corn">Corn</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn-primary">Predict Risk</button>
+        </form>
+
+        <!-- Prediction Result -->
+        {% if result %}
+        <div class="result-box" style="animation: slideIn 0.5s ease-out;">
+            <h2>Prediction Results</h2>
+            <br>
+            <p><strong>Predicted Risk Level:</strong> <span style="font-weight:bold; color: {% if prediction == 'High' %}#d9534f{% elif prediction == 'Medium' %}#f0ad4e{% else %}#5cb85c{% endif %};">{{ prediction }}</span></p>
+            <br>
+            <p><strong>Health Status:</strong> {{ health_status }}</p>
+            <br>
+            <p><strong>Suggestions:</strong> {{ suggestions }}</p>
+            <br>
+            <p style="font-size: 0.9em; color:#555;"><i>Based on {{breed}} ({{animal}}) at age {{age}}.</i></p>
+        </div>
+        
+        <style>
+            @keyframes slideIn {
+                from { opacity: 0; transform: translateX(20px); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+        </style>
+        {% else %}
+        <div class="result-box" style="opacity: 0.7; display:flex; align-items:center; justify-content:center;">
+            <p>Enter details on the left to see the health risk prediction.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
